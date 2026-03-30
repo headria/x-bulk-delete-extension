@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "X Bulk Tweet Deleter",
+  "version": "1.0.0",
+  "description": "Select and bulk delete multiple tweets from your X (Twitter) account",
+  "permissions": ["activeTab"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

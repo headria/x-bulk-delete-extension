@@ -1,0 +1,238 @@
+/* Floating Control Panel */
+#xbd-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  background: #16181c;
+  border: 1px solid #2f3336;
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 260px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #e7e9ea;
+  transition: all 0.2s ease;
+}
+
+#xbd-panel.xbd-minimized {
+  min-width: auto;
+  padding: 8px;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#xbd-panel.xbd-minimized #xbd-panel-content {
+  display: none;
+}
+
+#xbd-panel.xbd-minimized #xbd-minimize-btn {
+  display: none;
+}
+
+#xbd-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+#xbd-panel-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e7e9ea;
+}
+
+#xbd-minimize-btn {
+  background: none;
+  border: none;
+  color: #71767b;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  line-height: 1;
+}
+
+#xbd-minimize-btn:hover {
+  color: #e7e9ea;
+}
+
+#xbd-fab-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Counter */
+#xbd-counter {
+  font-size: 14px;
+  color: #71767b;
+  margin-bottom: 12px;
+  text-align: center;
+  padding: 8px;
+  background: #1d1f23;
+  border-radius: 8px;
+}
+
+#xbd-counter span {
+  color: #1d9bf0;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* Buttons */
+.xbd-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-bottom: 8px;
+  font-family: inherit;
+}
+
+.xbd-btn:last-child {
+  margin-bottom: 0;
+}
+
+.xbd-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#xbd-delete-btn {
+  background: #f4212e;
+  color: #fff;
+}
+
+#xbd-delete-btn:hover:not(:disabled) {
+  background: #dc1d29;
+}
+
+#xbd-select-all-btn {
+  background: transparent;
+  color: #1d9bf0;
+  border: 1px solid #1d9bf0;
+}
+
+#xbd-select-all-btn:hover {
+  background: rgba(29, 155, 240, 0.1);
+}
+
+#xbd-deselect-btn {
+  background: transparent;
+  color: #71767b;
+  border: 1px solid #333639;
+}
+
+#xbd-deselect-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Checkbox on tweets */
+.xbd-checkbox-wrapper {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xbd-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 2px solid #536471;
+  background: rgba(22, 24, 28, 0.85);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  backdrop-filter: blur(4px);
+}
+
+.xbd-checkbox:hover {
+  border-color: #1d9bf0;
+  background: rgba(29, 155, 240, 0.15);
+}
+
+.xbd-checkbox.xbd-checked {
+  background: #1d9bf0;
+  border-color: #1d9bf0;
+}
+
+.xbd-checkbox.xbd-checked::after {
+  content: "\2713";
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Highlight selected tweet */
+[data-xbd-selected="true"] {
+  outline: 2px solid rgba(29, 155, 240, 0.4) !important;
+  background: rgba(29, 155, 240, 0.04) !important;
+}
+
+/* Progress bar */
+#xbd-progress {
+  display: none;
+  margin-bottom: 12px;
+}
+
+#xbd-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #2f3336;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#xbd-progress-fill {
+  height: 100%;
+  background: #1d9bf0;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+#xbd-progress-text {
+  font-size: 12px;
+  color: #71767b;
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* Status message */
+#xbd-status {
+  font-size: 12px;
+  color: #71767b;
+  text-align: center;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+/* Scroll to load more hint */
+#xbd-scroll-btn {
+  background: transparent;
+  color: #71767b;
+  border: 1px solid #333639;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+#xbd-scroll-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e7e9ea;
+}

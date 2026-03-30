@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 300px;
+      background: #16181c;
+      color: #e7e9ea;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #e7e9ea;
+    }
+    .subtitle {
+      color: #71767b;
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .steps {
+      background: #1d1f23;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .step {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      background: #1d9bf0;
+      color: #fff;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .open-btn {
+      width: 100%;
+      padding: 10px;
+      background: #1d9bf0;
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .open-btn:hover { background: #1a8cd8; }
+    .warning {
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(244, 33, 46, 0.1);
+      border: 1px solid rgba(244, 33, 46, 0.3);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #f4212e;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h2>X Bulk Deleter</h2>
+  <p class="subtitle">Mass delete tweets from your X account</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>Go to your X profile page</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>Use checkboxes on tweets to select, or click "Select All Visible"</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>Click "Scroll to Load More" to load older tweets</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>Click "Delete Selected" to remove them</div>
+    </div>
+  </div>
+
+  <button class="open-btn" id="open-profile">Open My Profile</button>
+
+  <div class="warning">
+    Deleted tweets cannot be recovered. Use with caution.
+  </div>
+
+  <script>
+    document.getElementById("open-profile").addEventListener("click", () => {
+      chrome.tabs.create({ url: "https://x.com" });
+    });
+  </script>
+</body>
+</html>
